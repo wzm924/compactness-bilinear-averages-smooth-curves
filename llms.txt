@@ -1,0 +1,18 @@
+# Compactness of bilinear averages along smooth curves
+
+> An exponential obstruction and frequency tests on positive-measure slope levels characterize local L² compactness of bilinear averages.
+
+Ziming Wang · Preprint · 27 Dec 2026
+
+Hexagon Math 2612.09441v1.
+
+## Paper
+
+- [Paper website](https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/)
+- [Full text PDF](https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/main.pdf)
+- [LaTeX source](https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/main.tex)
+- [BibTeX](https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/citation.bib)
+- [Citation file](https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/CITATION.cff)
+- [DOI 10.5281/zenodo.25712333](https://doi.org/10.5281/zenodo.25712333)
+- [Research summary](https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/paper.md)
+- [Repository](https://github.com/wzm924/compactness-bilinear-averages-smooth-curves)

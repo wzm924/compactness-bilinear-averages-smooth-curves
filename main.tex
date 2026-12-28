@@ -1,0 +1,1128 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb,amsfonts,amsmath,amsthm}
+\usepackage{anysize}
+\usepackage{color,mathrsfs,txfonts,latexsym,indentfirst,microtype}
+\usepackage{needspace}
+\usepackage[hyperfootnotes=false]{hyperref}
+\hypersetup{
+colorlinks=true,
+linkcolor=blue,
+citecolor=blue,
+urlcolor=blue,
+linktoc=all,
+pdftitle={Compactness of bilinear averages along smooth curves},
+pdfauthor={Ziming Wang},
+pdfsubject={A criterion for the nonlinear Roth average on the real line},
+pdfkeywords={Bilinear averages, compactness, nonlinear Roth theorem, oscillatory integrals, Rajchman measures}
+}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\emergencystretch=1em
+
+\pagestyle{myheadings}
+\markboth{\footnotesize\normalfont\scshape Ziming Wang}
+{\footnotesize\normalfont\scshape Compactness of bilinear averages along smooth curves}
+
+\textwidth=15cm
+\textheight=24.129cm
+\oddsidemargin=0.46cm
+\evensidemargin=0.46cm
+\AtBeginDocument{%
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}%
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T_L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\av}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KK}{\mathrm{K}}
+\newcommand{\DD}{\mathrm{D}}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\renewcommand{\labelenumii}{\textup{(\alph{enumii})}}
+
+\begin{document}
+\title{\bfseries\Large Compactness of bilinear averages along smooth curves%
+\footnotetext{\hspace{-0.35cm}2020 \textit{Mathematics Subject Classification}.
+Primary 42B20. Secondary 42A38, 42B15.\endgraf
+\textit{Key words and phrases.}\ Bilinear averages, compactness, nonlinear Roth theorem,
+oscillatory integrals, Rajchman measures.}}
+\author{Ziming Wang\thanks{E-mail: \texttt{Zimingwang@bupt.edu.cn}.}}
+\date{}
+\maketitle
+\vspace{-0.8cm}
+\begin{center}
+\begin{minipage}{13cm}
+{\small\textbf{Abstract}\quad
+We give a necessary and sufficient condition for local $L^2$ compactness
+of the bilinear average associated with $x,x+y,x+\alpha(y)$ on the real line.
+All level sets are measured where the averaging weight is nonzero.
+If the derivative of $\alpha$ has no level set of positive measure,
+compactness is equivalent to the absence of a relation
+$e^{c\alpha(y)}=Ae^{cy}+B$ with $cAB\ne0$ on a set of positive measure.
+For a general smooth map the remaining tests involve only the
+positive-measure level sets of its derivative. They are
+specified roots of finite weighted sums of products of oscillatory integrals
+in intervals of width comparable to $N^\rho$ at frequency $N$, for any
+fixed $0<\rho<1$.
+We also characterize decay in the first input and give two smooth curves
+for which every fixed linear projection has Fourier decay, but only one
+of the averages is compact.
+}
+\end{minipage}
+\end{center}
+
+\begingroup
+\fontsize{10pt}{11.6pt}\selectfont
+\makeatletter
+\renewcommand*\l@section[2]{%
+\addpenalty{-\@highpenalty}\vskip 5.5pt\relax
+\begingroup\bfseries\@dottedtocline{1}{0pt}{1.5em}{#1}{#2}\endgroup}
+\makeatother
+\tableofcontents
+\endgroup
+
+\Needspace{14\baselineskip}
+\section{Introduction}
+
+\subsection{Background and motivation}
+Let $\alpha:\R\to\R$ be smooth and let $\tau\in C_c^\infty(\R)$ be fixed.
+Consider
+\begin{equation}\label{operator}
+ T(f,g)(x)=\int_{\R}f(x+\alpha(y))g(x+y)\tau(y)\,dy.
+\end{equation}
+In the final remarks of his paper on nonlinear Roth configurations,
+Bourgain~\cite{B} deduced compactness for $\alpha(y)=y^2$ from a smoothing
+estimate. He then asked for which smooth maps the compactness property
+holds. We use the following formulation, corresponding to the projective
+tensor product in the linearization of the bilinear map.
+\begin{itemize}
+\item[$(\KK)$] The image of the two unit balls of $L^2(\R)$ under $T$,
+restricted to $[0,1]$, is relatively compact in $L^2[0,1]$.
+\end{itemize}
+This is equivalent to compactness of the linearization because the closed
+absolutely convex hull of a compact set in a Banach space is compact.
+Indeed a finite net for the set gives an approximation by a bounded set
+in a finite dimensional space. The tensor symbol in the
+\href{https://archives.ihes.fr/files/original/c8f21f2cb4cb7121c0dbea9683373117.pdf#page=15}{original preprint,
+p.~14, remarks (1)--(2)} carries no norm subscript. We explain the distinction
+from a Hilbert tensor product in Section~\ref{sec:reduction}.
+
+We also consider two estimates. For $r=1,2$ write $(\DD_r)$ for the property
+that for each compact interval $Q$,
+\begin{equation}\label{decay}
+ \sup_{\substack{\nn f_2,\nn g_2\le1\\
+                  \widehat f=0\ \text{on }(-N,N)}}
+ \nn{T(f,g)}_{L^r(Q)}\longrightarrow0\quad(N\to\infty).
+\end{equation}
+Here the two input norms are on $\R$. For $\alpha(y)=y$, the average
+is a convolution of $fg$ with a smooth kernel, so $(\KK)$ holds.
+Opposite modulations of the inputs leave $fg$ unchanged and obstruct
+\eqref{decay} for nonzero $\tau$.
+
+The obstruction by cancellation of phases belongs to the theory of
+trilinear compensated compactness of Joly, M\'etivier and Rauch~\cite{JMR}.
+For the parabola, Durcik and Roos~\cite{DR} gave a proof of a quantitative
+trilinear smoothing inequality by methods of additive combinatorics.
+Christ and Zhou~\cite{CZ} obtained trilinear estimates for analytic
+projections and identified the affine and exponential relations in the
+translation setting. See in particular Theorem~2.2 and Lemma~2.3 of
+\href{https://arxiv.org/pdf/2203.16725v2#page=6}{their preprint}.
+Hsu and Lin~\cite{HL} studied a two-dimensional corner configuration.
+In that geometry the inputs are translated in different coordinate directions.
+
+A recent problem sheet~\cite[Section~3]{Bank} distinguishes $(\KK)$ from
+$(\DD_1)$ and reports a sufficient condition based on a fourfold integral
+and its Jacobian. It assumes that $\alpha'\ne0,1$ almost everywhere and
+that $\alpha''/(\alpha'(\alpha'-1))$ has no level set of positive measure
+on $\{\tau\ne0\}$. The sheet also records the failure of an interval-only
+criterion for smooth maps. We use the fourfold integral in two different
+coordinate systems. An additive argument on measurable sets makes the
+combined test exact off the positive-measure level sets of $\alpha'$.
+The analysis on these level sets is separate.
+
+
+\subsection{Main results}
+Set $U=\{\tau\ne0\}$ and define
+$$
+ E_a=\{y\in U:\alpha'(y)=a\},\quad
+ \mathcal A=\{a\in\R:|E_a|>0\}.
+$$
+The set $\mathcal A$ is countable. Consider the condition
+\begin{equation}\label{X}
+ \left|\{y\in U:e^{c\alpha(y)}=Ae^{cy}+B\}\right|=0
+       \quad\text{for all real }c,A,B\text{ with }cAB\ne0.
+\end{equation}
+
+\begin{theorem}\label{nonatomic}
+If $\alpha\in C^1$ and $\mathcal A$ is empty, then $(\KK)$, $(\DD_1)$
+and $(\DD_2)$ are each equivalent to \eqref{X}.
+\end{theorem}
+
+For the general case we specify finite tests using only one-dimensional
+integrals. The zero weight gives all three properties. Assume $\tau\ne0$
+and choose
+$$
+ L>100\left(1+\max_{y\in\supp\tau}(|y|+|\alpha(y)|)\right).
+$$
+For dyadic $N$ set $W_N=\lceil N^\rho\rceil$, where $0<\rho<1$.
+For an integer $n$ with $N\le|n|<2N$, use the two sets of integers
+$$
+ I_n=\{r:|r-n|\le W_N\},\quad
+ J_{a,n}=\{s:|s+an|\le(2+|a|)W_N\}.
+$$
+Write $I=I_n$, $J=J_{a,n}$ and $d=|I|+|J|$. For $a\in\mathcal A$ form
+\begin{equation}\label{entries}
+ b_a(r,s)=\int_{E_a}\tau(y)
+        \exp\left(\frac{2\pi i}{L}(r\alpha(y)+s y)\right)\,dy .
+\end{equation}
+For $H\subset\Z$ introduce formal variables $X_r,Y_s$ and their conjugates,
+and expand the $d$th power of
+\begin{equation}\label{form}
+ P_{a,n,H}(X,Y)=\sum_{m\in H}
+ \left|\sum_{\substack{r\in I,\,s\in J\\ r+s=m}}b_a(r,s)X_rY_s\right|^2 .
+\end{equation}
+Keep only coefficients of $X^u\overline X^uY^v\overline Y^v$.
+Multiply each by
+$$
+ \frac{\prod_{r\in I}u_r!\prod_{s\in J}v_s!}
+ {\prod_{i=0}^{d-1}(|I|+i)(|J|+i)}.
+$$
+Let $F_a(n,H)$ be the $1/(2d)$ power of their weighted sum. The sum is
+nonnegative by Lemma~\ref{moment}. The test uses no optimization over
+functions. The size of the expansion can be large.
+
+\begin{theorem}\label{general}
+Let $\alpha$ be smooth. Put $H_R=\{m\in\Z:|m|>R\}$.
+\begin{enumerate}
+\item Each of $(\DD_1)$ and $(\DD_2)$ holds if and only if \eqref{X}
+holds and, for every $a\in\mathcal A$,
+\begin{equation}\label{all}
+                \lim_{|n|\to\infty} F_a(n,\Z)=0 .
+\end{equation}
+\item Property $(\KK)$ holds if and only if \eqref{X} holds,
+\eqref{all} holds for every $a\in\mathcal A\setminus\{1\}$, and,
+when $1\in\mathcal A$,
+\begin{equation}\label{one}
+             \lim_{R\to\infty}\limsup_{|n|\to\infty} F_1(n,H_R)=0 .
+\end{equation}
+\end{enumerate}
+Any one choice of $L$ and $\rho$ as above suffices.
+\end{theorem}
+
+Theorem~\ref{general} reduces all frequency tests to pieces of the curve
+where the slope is constant on a set of positive measure. No uniformity
+in $a$ is required. The tests also work for $C^1$ maps with a width
+$W_N=o(N)$ depending on the modulus of continuity of $\alpha'$
+as specified in Section~\ref{sec:packets}. A qualitative limit remains
+even for one slope. We do not obtain a finite stopping rule.
+
+A finite measure is called Rajchman if its Fourier transform vanishes
+at infinity. When $(\KK)$ holds, $(\DD_1)$ is equivalent to the Rajchman
+property of the image of $|\tau(y)|\,dy$ under $y\mapsto\alpha(y)-y$.
+Proposition~\ref{weak} proves this assertion. Without compactness, even
+testing all fixed slopes can be insufficient.
+
+\begin{theorem}\label{examples}
+There are two smooth functions $\alpha_+,\alpha_-:\R\to\R$ with derivatives
+at least two and a compact nowhere dense set $E\subset[0,1]$ of measure
+$1/2$ with the following properties.
+\begin{enumerate}
+\item In $[0,1]$ both derivatives equal two precisely on $E$.
+All higher derivatives vanish there. Neither function agrees on a set of
+positive measure in $[0,1]$ with an affine function or an exponential
+model in \eqref{X}.
+\item For each fixed real $b$, the image of Lebesgue measure on $[0,1]$
+under $y\mapsto\alpha_\pm(y)-by$ is Rajchman for both functions.
+\item For every nonnegative $\tau\in C_c^\infty((0,1))$ with
+$\int_E\tau>0$, all three properties hold for $\alpha_+$ and all three
+fail for $\alpha_-$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Organization}
+Section~\ref{sec:reduction} localizes the three properties and compares
+them. Section~\ref{sec:four} proves Theorem~\ref{nonatomic}.
+Section~\ref{sec:packets} proves Theorem~\ref{general}.
+Sections~\ref{sec:positive} and~\ref{sec:negative} construct the two
+examples in Theorem~\ref{examples}.
+
+\subsection{Notation}
+We use the Fourier transform with phase $-2\pi i x\xi$ on the line.
+The circle $\T=\R/L\Z$ carries Haar probability measure. Its characters
+are $e_n(x)=\exp(2\pi i nx/L)$. Integrals against the weight in $y$ use
+Lebesgue measure unless a normalized average is indicated. We use complex
+scalars and pair the output with $h$ without conjugation. Thus a Fourier
+coefficient of $h$ in a trilinear sum has index $-r-s$. We write $\lesssim$
+for an inequality up to a fixed factor and indicate variable dependencies
+by subscripts.
+
+
+\section{Local reductions}\label{sec:reduction}
+\subsection{Weights and the tensor norm}
+Write $T_w$ for \eqref{operator} with $\tau$ replaced by a weight $w$
+supported in the same bounded interval. By Cauchy--Schwarz,
+$$
+ |T_w(f,g)(x)|^2\le\nn g_2^2\int |w(y)|^2|f(x+\alpha(y))|^2\,dy .
+$$
+Integration gives
+\begin{equation}\label{weight}
+       \nn{T_w(f,g)}_2\le\nn w_2\nn f_2\nn g_2 .
+\end{equation}
+On $\T$ the bound has the extra factor $\sqrt L$ if the support of $w$
+is inside one period.
+
+Each of the three properties passes from $\tau$ to $w=\tau b$ for bounded
+measurable $b$. Indeed multiplying by $\exp(2\pi ity)$ amounts to modulating
+$g$ and the output in opposite directions. On $\T$ use $t\in L^{-1}\Z$.
+Approximate $b$ in $L^2(|\tau|^2dy)$ by finite sums of these characters
+and use \eqref{weight}. The properties are closed under finite sums and
+operator norm limits. In particular we may restrict to arbitrary measurable
+sets. Conversely a countable measurable partition suffices since the norm
+of the contribution from its tail tends to zero. All these observations
+also hold for bounded measurable initial weights with compact support.
+
+The Hilbert tensor norm would change the question even for the parabola
+with nonzero $\tau$.
+Suppose that compactness held on the Hilbert tensor product, identified
+with $L^2(\R^2)$. It would persist after multiplying $\tau$ by a smooth
+cutoff in $y$, by Fourier inversion. Indeed the modulated copies of a
+compact operator vary continuously in operator norm, by approximation
+by finite rank operators and strong continuity of the modulations and
+their adjoints. Choose a short interval where $\tau\ne0$ and
+$1-\alpha'$ is bounded away from zero. After localization the map
+$(x,y)\mapsto(u,v)=(x+\alpha(y),x+y)$ is one-to-one there. On its image,
+with $0<x<1$, put $F_n(u,v)=e^{2\pi i n x}\overline{w(y)}$ for the
+localized weight $w$, and put $F_n=0$ elsewhere. These are bounded in
+$L^2(\R^2)$ and their images are a nonzero multiple of the orthogonal
+characters on $[0,1]$. The formula extends to these inputs by the change
+of variables and density of simple tensors. This excludes Hilbert tensor
+compactness in the quadratic example of~\cite{B}.
+
+\subsection{Weak convergence and periodicity}
+On the line, $(\KK)$ gives compactness on every compact interval by
+translation invariance and finite coverings. Each $(\DD_r)$ is equivalent
+to local $L^r$ convergence to zero of $T(f_j,g_j)$ whenever $f_j$ tends
+weakly to zero in $L^2$ and $g_j$ is bounded in $L^2$.
+Indeed bounded inputs escaping to high frequencies are weakly null.
+Conversely, truncate $f_j$ at a fixed frequency. The low frequency
+projection followed by restriction to the compact interval of relevant
+input values is Hilbert--Schmidt. Thus this part tends to zero locally
+in $L^2$, and \eqref{weight} applies after restriction. The remaining part
+is controlled by \eqref{decay}.
+
+On $\T$ we use the full output norm, with integer frequencies in
+\eqref{decay}. The same equivalence follows from the finite rank of the
+low frequency projection. Each property on the line is equivalent to its
+circle version. For an output interval of length one, all the input values
+needed for both functions lie in a common interval of length less than $L$.
+Line inputs on that interval may be restricted and extended by zero into
+one period. Circle inputs may be unfolded onto it and set to zero elsewhere
+on the line. These bounded linear maps preserve weak convergence, with
+a fixed change of normalization. Apply the local property on each such
+interval, using a finite cover of the circle in one direction.
+
+Let $\Pi_H$ be the output projection onto a set $H\subset\Z$ on $\T$.
+Compactness is equivalent to
+\begin{equation}\label{tail}
+           \nn{\Pi_{H_R}T}_{L^2\times L^2\to L^2}\longrightarrow0.
+\end{equation}
+This follows from uniform convergence of the low frequency projections
+on compact sets and their finite rank. It is also equivalent to uniform
+vanishing of the trilinear form against weakly null output tests in $L^2$.
+
+\subsection{Comparing compactness and decay}
+\begin{proposition}\label{weak}
+For $C^1$ maps, $(\DD_1)$ and $(\DD_2)$ are equivalent and imply $(\KK)$.
+If $(\KK)$ holds, either decay property is equivalent to
+\begin{equation}\label{raj}
+                (\alpha(y)-y)_*(|\tau(y)|\,dy)\ \text{being Rajchman}.
+\end{equation}
+In particular $(\KK)$ implies both decay properties if $|E_1|=0$.
+\end{proposition}
+\begin{proof}
+On the circle each fixed character in the first input gives a compact
+operator in the second. It is a modulation of convolution with an $L^1$
+kernel, whose Fourier coefficients tend to zero. Finite first-input
+bandwidth therefore gives a relatively compact image of the unit balls.
+By approximation $(\DD_2)$ implies $(\KK)$.
+
+To prove $(\DD_1)\Rightarrow(\DD_2)$, first restrict to short intervals
+where $|\alpha'|$ is bounded below. Here $T$ maps the unit balls to a
+bounded subset of $L^\infty$ by Cauchy--Schwarz and change of variables.
+It remains to treat $E_0$. Restrict further to a short interval where
+$|1-\alpha'|$ is bounded below and write $w$ for the restricted weight.
+We can use $(\DD_1)$ with $|w|$. Testing it on $(e_n,1)$ shows that
+the Fourier coefficients of the positive measure
+$\mu=\alpha_*(|w(y)|\,dy)$ on $\T$ tend to zero. Consequently convolution
+with $\mu$, or its reflection, is compact on $L^2$.
+
+For a second input $b$ we have
+$$
+             \nn{T_w(f,b)}_2\lesssim\nn b_1\nn f_2 .
+$$
+Indeed apply Cauchy--Schwarz with weight $|w(y)b(x+y)|$ to the factors
+$f(x+\alpha(y))$ and $h(x)$ in the trilinear integral. For the first
+square use $u=x+\alpha(y)$ and integrate $|b(u+y-\alpha(y))|$ in $y$.
+For the other square use translation. Thus truncating $g$ at height $M$
+costs $O(1/M)$ on the unit balls. For the truncated input the modulus of
+the output with the original complex weight $w$ is at most
+$M\int |f(x+t)|\,d\mu(t)$. The squares of these majorants are uniformly
+integrable by compactness on $L^2$. For fixed $M$ the $L^1$ decay thus
+gives $L^2$ decay. Now let $M\to\infty$. The reverse implication is
+immediate on compact intervals.
+
+On the line, test $(\DD_1)$ for $|\tau|$ on opposite modulations of
+fixed cutoff functions equal to one on the relevant intervals. The first
+input tends weakly to zero as the real modulation frequency tends to
+infinity in modulus. This proves \eqref{raj}. Conversely every finite
+measure absolutely continuous with respect to a compactly supported
+Rajchman measure is Rajchman, by approximating its density in $L^1$ by
+linear combinations of characters. Thus for each fixed integer $m$,
+$$
+ \int \tau(y)e_k(\alpha(y)-y)e_m(y)\,dy\longrightarrow0
+                       \quad(|k|\to\infty).
+$$
+This implies uniform decay of the $m$th output coefficient for high first
+inputs by Cauchy--Schwarz on the frequency pairs $(k,m-k)$.
+Use \eqref{tail} for the remaining output frequencies. If $|E_1|=0$,
+the measure in \eqref{raj} is absolutely continuous by local change of
+variables on a countable cover of the noncritical set.
+\end{proof}
+
+
+\section{The part with no level sets of positive measure}\label{sec:four}
+\subsection{An additive lemma}
+
+\begin{lemma}\label{affine}
+Let $F$ be continuous on a bounded open interval and $S$ a measurable
+subset. Suppose there is a set of positive three-dimensional measure
+of triples $(x,y,t)$ for which $x,x+t,y,y+t$ belong to $S$ and
+$$
+                   F(x+t)-F(x)=F(y+t)-F(y).
+$$
+Then $F$ agrees with an affine function on a subset of $S$ of positive
+measure.
+\end{lemma}
+\begin{proof}
+Take a density point and a sufficiently small cube $I\times J\times H$
+of side $b$ about it where the relative measure exceeds $1-10^{-6}$.
+All arguments of $F$ stay in a compact subinterval. For a subset $H'$
+of $H$ of relative measure at least $1-10^{-3}$, each $t\in H'$ admits
+a number $d_t$ such that
+$$
+     x,x+t\in S,\quad F(x+t)-F(x)=d_t
+$$
+for all $x\in I$ outside a set of measure at most $10^{-3}b$.
+This follows by choosing a good $y$ section for each such $t$.
+
+For $|s|<b/8$ choose $t,t+s\in H'$. Use the equation for $t+s$ at $x$
+and that for $t$ at $x+s$. On $I\cap(I-s)$, with exceptions of measure
+at most $2\cdot10^{-3}b$, we get
+$$
+ x,x+s\in S,\quad F(x+s)-F(x)=d_{t+s}-d_t=:D(s).
+$$
+The value of $D(s)$ is unique by overlap. Comparing two such equations
+at a common point proves continuity by uniform continuity of $F$.
+For $|r|,|s|,|r+s|<b/8$ the equations for $s,r+s$ at $x$ and for $r$
+at $x+s$ hold simultaneously for some $x$, by the same measure estimates.
+Hence $D(r+s)=D(r)+D(s)$. Local additivity and continuity give $D(s)=cs$.
+Fubini now gives an $x$ for which $F(x+s)-c(x+s)=F(x)-cx$ and $x+s\in S$
+on a set of $s$ of positive measure.
+\end{proof}
+
+\subsection{A fourfold integral}
+We work in a short coordinate interval on $\T$. All arcs used for a
+difference variable have length less than $L/10$, with fixed lifts to
+the line. We can shorten them to keep the images under the smooth
+changes of variables in single coordinate intervals as well.
+
+\begin{lemma}\label{box}
+Suppose $\beta\in C^1$ on such an interval and both $|\beta'|$ and
+$|1-\beta'|$ are bounded below by positive constants. Let $w$ be a bounded
+weight vanishing off a measurable set $S$ in that interval. Suppose
+$$
+       F=\log\left|\frac{\beta'}{1-\beta'}\right|
+$$
+agrees with no affine function on a subset of $S$ of positive measure.
+If $f_j\rightharpoonup0$ in $L^2(\T)$ then the operators on $L^2(\T)$
+with kernels
+$$
+      K_{f_j}(x,z)=w(z-x)f_j(x+\beta(z-x))
+$$
+tend to zero in operator norm.
+\end{lemma}
+
+\begin{proof}
+Write $U(x,z)=x+\beta(z-x)$. The fourth power of the operator norm
+is at most the squared Hilbert--Schmidt norm of $K_fK_f^*$, namely
+\begin{equation}\label{four}
+ \int K_f(x_1,z_1)\overline{K_f(x_2,z_1)}
+     K_f(x_2,z_2)\overline{K_f(x_1,z_2)}\,dx_1\,dx_2\,dz_1\,dz_2 ,
+\end{equation}
+where circle integrals use probability measure. All four kernels have
+Hilbert--Schmidt norm $O(\nn f_2)$, also after taking absolute values.
+
+Consider the map to the four values $U(x_i,z_j)$, $1\le i,j\le2$.
+With $y_{ij}=z_j-x_i$ the nonzero derivative entries in the corresponding
+row are $1-\beta'(y_{ij})$ and $\beta'(y_{ij})$. The determinant has
+two terms. Its vanishing implies
+$$
+ F(y_{11})+F(y_{22})=F(y_{12})+F(y_{21}).
+$$
+Since the four differences are in one short arc their parallelogram
+relation holds on the line. Three of them are free coordinates, together
+with one translation variable. By Lemma~\ref{affine}, the determinant
+is nonzero almost everywhere on the region where all four $y_{ij}$ lie
+in $S$.
+
+We justify removing a small part of this region uniformly for
+$\nn f_2\le1$. For $b=|f|\ind_{\{|f|>M\}}$ the positive kernel
+$|w(z-x)|b(U(x,z))$ has operator norm $O(\nn b_1)=O(1/M)$ by the
+Schur test, using the two derivative bounds. The absolute integral
+in \eqref{four} with one such tail is $O(1/M)$, by bounding two factors
+in Hilbert--Schmidt norm and the other two in operator norm. This holds
+also on any restricted integration region, by positivity. When all four
+values of $|f|$ are at most $M$, a region of measure $\delta$ costs
+$O(M^4\delta)$. First choose $M$ large, then $\delta$ small.
+
+By inner regularity retain a compact subset of the nonsingular region
+with arbitrarily small loss. On that subset use the original untruncated
+inputs. Finitely many inverse function charts show that the pushforward
+of the restricted product of weights has a bounded density. In the four
+image variables the tensor product of $f_j,\bar f_j,f_j,\bar f_j$ tends
+weakly to zero in the product $L^2$ space, by density of products of
+test functions and the uniform norm bound. Thus the retained integral
+tends to zero, proving the lemma.
+\end{proof}
+
+\subsection{Changing the distinguished input}
+
+\begin{proof}[Proof of Theorem~\ref{nonatomic}]
+Suppose first that \eqref{X} fails. By Section~\ref{sec:reduction}
+we may restrict the weight to the equality set and replace it by its
+absolute value there. In the trilinear form use
+$$
+ f(u)=\exp(iN e^{cu}),\quad g(z)=\exp(-iN A e^{cz}),\quad
+ h(x)=\exp(-iN B e^{cx}),
+$$
+with fixed interval cutoffs, taking $x\in[0,1]$ and including all relevant
+input values. The phases cancel exactly. Both $f$ and $h$ are weakly
+null by monotone substitution and the Riemann--Lebesgue lemma. The
+integral stays positive, contradicting both compactness and decay.
+
+Assume \eqref{X}. We prove sufficiency for any bounded measurable weight
+on the part of $U$ left after removal of all $E_a$ with $a\in\mathcal A$.
+This will also be used in Theorem~\ref{general}. We may work on short
+intervals where $|\alpha'|$ and $|1-\alpha'|$ are bounded below, since
+the two exceptional level sets have been removed up to null sets.
+
+Put $z=x+y$ and take $\beta=\alpha$ in Lemma~\ref{box}. Remove the
+positive-measure equality sets for
+\begin{equation}\label{odds}
+              \log\left|\frac{\alpha'}{1-\alpha'}\right|=cy+b.
+\end{equation}
+There are at most countably many, since distinct lines meet in at most
+one point. On the remainder Lemma~\ref{box} gives $(\DD_2)$ by testing
+against $g(z)$ and $h(x)$. Thus $(\KK)$ holds there.
+
+Fix one of the removed sets. The signs of both derivatives in the ratio
+are fixed on our interval. Since there are no slope levels of positive
+measure on the part under consideration, $c\ne0$. For some $A\ne0$,
+\begin{equation}\label{logistic}
+             \frac{\alpha'}{1-\alpha'}=Ae^{cy}
+\end{equation}
+on this set. We now use $u=x+\alpha(y)$ and $z=x+y$ as the independent
+variables. With $t=z-u=y-\alpha(y)$ and inverse $y=y(t)$, the output
+coordinate and transformed weight are
+$$
+ x=u+\beta(t),\quad \beta(t)=-\alpha(y(t)),\quad
+ w_2(t)=\frac{w(y(t))}{|1-\alpha'(y(t))|}.
+$$
+Here $\beta'/(1-\beta')=-\alpha'(y(t))$. Both derivatives required by
+Lemma~\ref{box} stay away from zero on a sufficiently short interval.
+If the affine obstruction in this lemma occurred, on a positive-measure
+subset of \eqref{logistic} we would have
+\begin{equation}\label{second}
+                  \log|\alpha'(y)|=d(y-\alpha(y))+b'.
+\end{equation}
+At an accumulation point in that subset take difference quotients along
+it. By \eqref{logistic} the derivative of the left side along the subset
+is $c(1-\alpha')$, and by \eqref{second} it is $d(1-\alpha')$. This
+argument only differentiates the explicit expression for $\alpha'$ on
+the subset. Hence $d=c$. Substitution gives
+$e^{c\alpha(y)}=C|1+Ae^{cy}|$ there with $C>0$. The expression inside
+the absolute value has fixed sign by \eqref{logistic}. This contradicts
+\eqref{X}. Applying Lemma~\ref{box} with $h$ as the weakly null factor
+gives $(\KK)$. Proposition~\ref{weak} yields both decay properties,
+and the countable decomposition completes the proof.
+\end{proof}
+
+
+\section{The frequency tests on a slope level}\label{sec:packets}
+
+\subsection{Concentration of the symbol}
+Fix $a\in\mathcal A$, set $w=\tau\ind_{E_a}$ and write
+$\delta(y)=\alpha(y)-ay$. Recall $b_a$ from \eqref{entries}. We allow
+positive integer widths $W_N\to\infty$ with $W_N=o(N)$.
+
+\begin{lemma}\label{taillemma}
+For smooth $\alpha$ and $W_N=\lceil N^\rho\rceil$, $0<\rho<1$,
+\begin{equation}\label{strip}
+       \sup_{N\le|r|<2N}\sum_{|s+ar|>W_N}|b_a(r,s)|^2\longrightarrow0.
+\end{equation}
+For $\alpha\in C^1$ this holds with
+\begin{equation}\label{width}
+ W_N=\left\lceil N^{1/2}+N\sqrt{\omega(LN^{-1/2})}\right\rceil ,
+\end{equation}
+where $\omega$ is a modulus of continuity for $\alpha'$ on a compact
+neighbourhood of the support.
+\end{lemma}
+\begin{proof}
+At almost every point of $E_a$ all positive order derivatives of
+$\delta$ vanish in the smooth case. Otherwise a first nonzero Taylor
+coefficient of $\delta'$ at a density point would isolate its zero.
+Consequently for each integer $m$ and almost every such $y$,
+$|\delta(y+t)-\delta(y)|\le C_m|t|^m$ for small $t$, uniformly in $y$.
+Choose $m>1/\rho$. For the $C^1$ case use $|t|\omega(|t|)$ instead.
+For either choice of width,
+$$
+ \sup_{|t|\le L/W_N}\ \mathop{\rm ess\,sup}_{y\in E_a}
+             N|\delta(y+t)-\delta(y)|\longrightarrow0 .
+$$
+In \eqref{width} this follows from $W_N\ge N^{1/2}$ and
+$(N/W_N)\omega(LN^{-1/2})\to0$.
+
+Let $l_r$ be a nearest integer to $ar$. On a period containing the support
+in its interior form
+$$
+ u_r(y)=w(y)e_r(\delta(y))\exp(2\pi i(ar-l_r)y/L).
+$$
+The preceding estimate and translation continuity of $w$ in $L^2$ imply
+$\nn{u_r(\cdot+t)-u_r}_2=o(1)$ uniformly for $|t|\le L/W_N$
+and $N\le|r|<2N$. Indeed the variation of the weight is handled first,
+leaving a phase difference multiplied by $w(y)$. Average the squared
+norm over $0\le t\le L/W_N$. In Parseval's identity the average of
+$|e_k(t)-1|^2$ is bounded below by a positive constant for $|k|\ge W_N/2$.
+Since $b_a(r,s)=L\widehat u_r(-s-l_r)$, this proves \eqref{strip}.
+\end{proof}
+
+\subsection{Recovering a finite norm from a moment}
+Let $B_a(n,H)$ be the maximum of $P_{a,n,H}^{1/2}$ from \eqref{form}
+on the two complex Euclidean unit spheres.
+
+\begin{lemma}\label{moment}
+For all $n,a,H$,
+$$
+              2^{-3/2}B_a(n,H)\le F_a(n,H)\le B_a(n,H).
+$$
+\end{lemma}
+\begin{proof}
+Take $X,Y$ independent and uniform on the spheres. The coefficient
+rule gives $F_a(n,H)^{2d}=\av P_{a,n,H}^d$.
+Indeed independent coordinate rotations kill unbalanced monomials.
+For a uniform vector $X$ in complex dimension $m$ and $|u|=d$,
+$$
+ \av|X^u|^2=\frac{\prod_i u_i!}{m(m+1)\cdots(m+d-1)} .
+$$
+This follows by writing a standard complex Gaussian vector as an
+independent radius times $X$. The squared coordinate moduli are independent
+mean-one exponentials and the squared radius has gamma density of shape $m$.
+This proves the upper bound.
+
+For nonzero maximum project the bilinear output onto its unit direction
+at a maximizing pair. The result is a scalar bilinear polynomial $p$.
+Rotate both spheres so that the pair is the first basis vector on each.
+In $p^d$ the coefficient of $X_1^dY_1^d$ has modulus $B_a(n,H)^d$.
+Orthogonality of the monomials gives
+$$
+ F_a(n,H)^{2d}\ge\av|p|^{2d}
+ \ge B_a(n,H)^{2d}
+    \left[\binom{|I|+d-1}{d}\binom{|J|+d-1}{d}\right]^{-1}.
+$$
+The product of binomial coefficients is at most $2^{3d}$ by the choice
+of $d$. The zero case is immediate.
+\end{proof}
+
+\subsection{Summing the frequency intervals}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Theorem~\ref{nonatomic} and its proof handle the complement of the
+positive-measure slope levels. By localization it remains to consider
+one $E_a$ at a time. On the circle the trilinear form for that piece is
+$$
+      \sum_{r,s}b_a(r,s)\widehat f(r)\widehat g(s)\widehat h(-r-s).
+$$
+We may first take trigonometric polynomials. For any array $b$,
+\begin{equation}\label{rows}
+ \sum_{r,s}|b(r,s)f_r g_s h_{-r-s}|
+ \le\sup_r\left(\sum_s|b(r,s)|^2\right)^{1/2}
+        \nn f_{\ell^2}\nn g_{\ell^2}\nn h_{\ell^2}.
+\end{equation}
+This is Cauchy--Schwarz applied to the two arrays $b(r,s)f_r$ and
+$g_s h_{-r-s}$.
+
+The quantity $B_a(n,H)$ is the norm on the two input intervals in
+\eqref{form} with output projected onto $H$. Thus $(\DD_2)$ implies
+\eqref{all} by Lemma~\ref{moment}. If $a\ne1$ the output frequencies in
+each rectangle satisfy
+$$
+       |r+s|\ge |1-a|\,|n|-(3+|a|)W_N .
+$$
+Therefore $(\KK)$ also implies the full test at that slope.
+For $a=1$, \eqref{tail} implies \eqref{one}.
+
+For sufficiency take the first input supported on $|r|\ge N_0$, where
+$N_0$ is dyadic. In each of the positive and negative dyadic intervals
+$N\le |r|<2N$, partition the integers in order of increasing modulus into
+blocks of length $W_N$ with a possibly shorter last block. Let $n$ be
+the first integer of each block. For $r$ in that block every $s$ with
+$|s+ar|\le W_N$ lies in $J_{a,n}$. Hence we may restrict $s$ to $J_{a,n}$
+at a total cost $o(1)$ on the three unit balls as $N_0\to\infty$,
+uniformly in the output projection. Indeed the whole discarded array
+is controlled at once by \eqref{rows} and \eqref{strip}.
+
+On each block use the full rectangle norm $B_a(n,H)$, retaining only
+the block in the first input, $J_{a,n}$ in the second, and frequencies
+in $-(I_n+J_{a,n})$ for the test function. If $a\ne0$, the intervals
+$J_{a,n}$ have bounded overlap, with a bound depending on $a$. In one
+dyadic interval their centres have spacing $|a|W_N$ and their lengths
+are $O_a(W_N)$. Across dyadic intervals their frequencies have size
+comparable to $|a|N$ for sufficiently large $N$. When $a=0$ use instead
+the bounded overlap of $I_n+J_{a,n}$, whose centres are $n$.
+Cauchy--Schwarz over the blocks for the first input and the bounded
+overlap factor gives
+\begin{equation}\label{blocks}
+ \nn{\Pi_H T_w(f,g)}_2
+ \le \left(C_a\sup_{|n|\ge N_0} B_a(n,H)+o(1)\right)\nn f_2\nn g_2 .
+\end{equation}
+The third factor in the sum of trilinear estimates was bounded by its
+full norm. There is no summation of the errors over dyadic scales.
+
+For $H=\Z$, \eqref{all} and Lemma~\ref{moment} now give $(\DD_2)$ and
+hence $(\KK)$. In the remaining case $a=1$, first choose $R$ in
+\eqref{one}, then $N_0$ in \eqref{blocks} with $H=H_R$. This controls
+the first input tail. The finitely many remaining first input frequencies
+give a compact map, so increasing $R$ further controls them as well and
+preserves the tail bound. This proves \eqref{tail}. Proposition~\ref{weak}
+completes both equivalences. The proof works unchanged for $C^1$ maps
+with \eqref{width}.
+\end{proof}
+
+The outer limit in \eqref{one} matters. When $\alpha(y)=y$, write
+$b_m=\int\tau(y)e_m(y)\,dy$. Then $b_1(r,s)$ in \eqref{entries} equals
+$b_{r+s}$, with the subscript on the left indicating slope one.
+For every fixed $R$ there is some $|m|>R$ with $b_m\ne0$, since the
+nonzero periodic weight vanishes on an arc. The pair $r=n$, $s=m-n$
+gives a lower bound $|b_m|$ for $B_1(n,H_R)$ for large $|n|$.
+Yet Cauchy--Schwarz gives $B_1(n,H_R)\le\nn{(b_m)_{m\in H_R}}_{\ell^2}\to0$
+uniformly in $n$.
+
+
+\section{A compact example with a large slope level}\label{sec:positive}
+\subsection{The common construction}
+We now prove Theorem~\ref{examples}. Starting from $[0,1]$, at step $j\ge1$
+remove from the centre of every remaining interval an open interval of
+length $4^{-j}$. Let $E_j$ be the union of the $2^j$ closed intervals
+left at this stage and $E=\bigcap_j E_j$. Thus $|E|=1/2$,
+$|E_j\setminus E|=2^{-j-1}$ and the level $j$ intervals have length at
+most $2^{-j}$. For $y\in E$, denote its interval by $I_j(y)$.
+
+Put
+$$
+ a_j=2^{-j^2},\quad L_j=2^{2j+1}=a_j/a_{j+1}.
+$$
+For each level $j$ interval $I$ set $b_I=0$ for a left child and $b_I=1$
+for a right child. Let $U_I$ be independent random variables with values
+in $\{0,\ldots,L_j-1\}$. Their laws will differ in the two examples.
+Define
+\begin{equation}\label{digits}
+ d_I=a_j(3b_I+U_I/L_j),\quad
+ \phi_p(y)=\sum_{l=1}^p d_{I_l(y)},\quad
+ \phi(y)=\sum_{l\ge1}d_{I_l(y)}\quad(y\in E).
+\end{equation}
+We regard $\phi_p$ as constant on each whole interval of $E_p$.
+If two points first separate at level $j$, their values under $\phi$
+have the same ordering as the points and differ by between $a_j$ and
+$5a_j$, since $4\sum_{l>j}a_l<a_j$. In particular $\phi$ is injective
+on $E$.
+
+On a complementary interval $(u,v)$ interpolate the endpoint values
+by the increasing function
+$$
+ H(t)=\frac{e^{-1/t}}{e^{-1/t}+e^{-1/(1-t)}},\quad t=\frac{y-u}{v-u}.
+$$
+Thus $\phi(y)=\phi(u)+(\phi(v)-\phi(u))H(t)$. Extend by constants beyond
+$[0,1]$. For any positive integer $s$ the $s$th derivative on a gap at
+level $j$ is bounded by $C_s2^{-j^2+2js}$ and vanishes at either end.
+On $E$ the first separation estimate gives
+$|\phi(y)-\phi(z)|\le C_s|y-z|^s$ for every $s$ since the separating gap
+has length $4^{-j}$. These estimates imply smoothness with all positive
+order derivatives zero on $E$. Indeed for the first difference quotient
+from a point of $E$ to a point in a gap, insert the intervening endpoint
+and use the mean value theorem inside the gap. For each successive
+derivative extend by zero on $E$ and repeat the same argument. The
+derivative bounds tend to zero on shrinking gaps and endpoint flatness
+handles any fixed gap.
+
+Take $\alpha(y)=2y+\phi(y)$. Its derivative is two on $E$ and greater
+than two in the gaps. On each gap it is analytic and nonaffine. It cannot
+satisfy the exponential identity there since the derivative of such a
+model is strictly monotone while the two endpoint slopes agree.
+A positive-measure equality set in a gap would give an identity by
+analyticity. On $E$ itself, differentiation at accumulation points
+forces an affine model to have slope two, contradicting injectivity of
+$\phi$, and excludes any nondegenerate exponential model. In the gaps
+all slope levels are null, so Theorem~\ref{nonatomic} and localization
+apply. It remains to study the weight $\ind_E$.
+
+\subsection{A uniform estimate for the random phases}
+For the positive example take all digits $U_I$ uniform.
+For a bounded function $w$ on $\T$ write
+$$
+ \|w\|_{U^3}^8=\av_{y,h_1,h_2,h_3\in\T}
+ \prod_{\omega\in\{0,1\}^3}\mathcal C^{|\omega|}
+                w(y+\omega\cdot h),
+$$
+where $\mathcal C$ is conjugation and the average uses Haar probability
+measure. The expression is nonnegative by averaging last in $h_3$
+to form a squared modulus after integration in $y$.
+Fix a deterministic period $L$ large enough for every realization in
+\eqref{digits}. For $\lambda=2\pi n/L$ group nonzero integers by
+\begin{equation}\label{level}
+                \pi\le|\lambda|a_j<\pi L_j.
+\end{equation}
+These groups cover all sufficiently large frequencies.
+Let $p=\lceil3\sqrt j\rceil$ and take a level $p$ interval $I$.
+Define $w_I(y)=\ind_{E\cap I}(y)e^{i\lambda\phi(y)}$, extended by zero
+on the rest of the period.
+
+\begin{lemma}\label{cube}
+Almost surely for all sufficiently large $j$, simultaneously for all
+$n$ in \eqref{level} and all such $I$,
+$$
+                       \|w_I\|_{U^3}\le2^{-j/32}.
+$$
+\end{lemma}
+\begin{proof}
+For any $l$ put
+$$
+ D_l(t)=L_l^{-1}\sum_{u=0}^{L_l-1}e^{itu/L_l}.
+$$
+Write $t=|\lambda|a_j$. At least one of the two indices $l=j,j-1$ satisfies
+$|D_l(|\lambda|a_l)|\le C2^{-j/2}$. Indeed if $|\sin(t/2)|\le2^{-j/2}$
+use $|D_j(t)|\le\pi|\sin(t/2)|/t$ by \eqref{level}. Otherwise use
+$|D_{j-1}(tL_{j-1})|\le1/(L_{j-1}|\sin(t/2)|)$.
+
+Condition on all digits outside the chosen level $l$. Two distinct
+vertices of the integration cube are independent uniform points of $\T$:
+their difference contains a step with coefficient $1$ or $-1$, and the
+base point is uniform. The probability that any pair is in the same
+level $l$ interval is $O_L(2^{-l})$ by summing the squared interval
+lengths. On the other cubes giving a nonzero integrand the eight random
+digits used are independent. The fixed left and right labels give factors
+of modulus one. Hence the conditional mean of $\|w_I\|_{U^3}^8$ is
+$O_L(2^{-j}+(C2^{-j/2})^8)$.
+
+Changing a single digit at level $l$ changes this integral by at most
+$C_L2^{-l}$, by the measure of the cubes with a vertex in that interval.
+We use the bounded differences estimate for independent variables with
+individual changes bounded by $c_i$. The probability of an absolute
+deviation larger than $u$ from the mean is at most
+$2\exp(-2u^2/\sum_i c_i^2)$. To recall the proof, expose the variables
+in order. Each conditional expectation increment has conditional mean
+zero and range of length at most $c_i$. Its conditional log moment
+generating function at $s$ is at most $s^2c_i^2/8$, since the second
+derivative is a tilted variance bounded by $c_i^2/4$. Iterate and
+optimize the exponential Markov bound on both tails.
+
+For large $j$ the probability that the integral exceeds $2^{-j/4}$ is
+therefore at most $2\exp(-c_L2^{j/2})$. There are at most
+$\exp(O_L(j^2))$ frequency and interval choices, so Borel--Cantelli
+proves the lemma.
+\end{proof}
+
+\subsection{From the phase estimate to compactness}
+On the probability circle we use the inequality
+\begin{equation}\label{CS}
+ \left|\av_{x,y} w(y)F(x+2y)G(x+y)H(x)\right|
+       \le \nn w_{U^3}\nn F_\infty\nn G_\infty\nn H_\infty .
+\end{equation}
+Normalize the three suprema to one. Apply Cauchy--Schwarz successively
+in the coordinates $x+by$ for $b=0,1,2$. At each step hold that coordinate
+and all previous shift parameters fixed. The copies of the corresponding
+factor are then independent of $y$ and can be discarded. Expanding the
+remaining squared average introduces a new shift
+$(x,y)\mapsto(x-bh,y+h)$ with $h$ uniform. After three steps the eighth
+power is bounded by the cube average. For $\nn w_\infty\le1$ and three
+$L^2$ unit inputs this gives
+\begin{equation}\label{trunc}
+ \left|\av_{x,y} w(y)F(x+2y)G(x+y)H(x)\right|
+                  \le M^3\nn w_{U^3}+3/M .
+\end{equation}
+Indeed truncate each input at height $M$. Holding the argument of the
+discarded factor fixed, the other two arguments individually have uniform
+distribution since multiplication by a nonzero integer preserves Haar
+measure. Cauchy--Schwarz bounds their product integral by one, and the
+tail has $L^1$ norm at most $1/M$.
+
+We apply the proof of \eqref{blocks} to the groups in \eqref{level},
+with width $W_j=2^{5j}$ on each group. For the analogue of \eqref{strip}
+approximate $\ind_E e^{i\lambda\phi}$ by the step function
+$\ind_{E_{j+1}}e^{i\lambda\phi_{j+1}}$. The $L^2$ error is at most
+$C_L(2^{-j/2}+a_{j+2}/a_{j+1})$. Its total variation is $O(2^j)$,
+so its Fourier tail beyond $W_j$ has $L^2$ norm $O_L(2^j/\sqrt{W_j})$
+by integration by parts. Here the central frequency shift is exactly
+$2n$. Thus the discarded row error tends uniformly to zero.
+Partition each group separately into blocks of length $W_j$ as before.
+The second input intervals have bounded overlap within each group.
+Since $W_j=o(a_j^{-1})$, only adjacent high groups can have intersecting
+second input intervals on the same half-axis. This justifies the same
+summation as in \eqref{blocks}.
+
+For a first input in one such block write $f=e_n F$ with
+$\widehat F$ supported in $[-W_j,W_j]$. On a level $p$ interval $I$
+replace $\phi(y)$ inside $F$ by $t_I=\phi_p|_I$, leaving the carrier
+unchanged. The total $L^2$ output error over all intervals is
+$O_L(W_j a_{p+1})$ on the unit balls. Indeed for each $y$ the translation
+error in the $L^2$ norm of $F$ has this bound by Parseval, and
+Cauchy--Schwarz in $y$ as in \eqref{weight} gives the assertion.
+Each remaining trilinear integral has the form in \eqref{trunc} with
+$w=w_I$ and first factor $e_n(s)F(s+t_I)$ at $s=x+2y$,
+up to the fixed normalization of $dy$. By Lemma~\ref{cube}, the total
+is bounded by
+$$
+              C_L2^p(M^3 2^{-j/32}+3/M)=o(1)
+                 \quad\text{for }M=2^{j/150}.
+$$
+We have proved $(\DD_2)$ for $\ind_E$ almost surely. Localization,
+Proposition~\ref{weak} and the gap argument prove all three properties
+for $\alpha_+$, simultaneously for the weights in Theorem~\ref{examples}.
+
+
+\section{A noncompact example with decay in every fixed direction}\label{sec:negative}
+
+\subsection{A bias at sparse levels}
+Keep \eqref{digits}, changing the digit laws only at levels $j$ that
+are powers of two. Write $c_I$ for the midpoint of a level $j$ interval
+and $N_j=2^{\lfloor5j/6\rfloor}$. At these levels put
+\begin{equation}\label{bias}
+ \Pr(U_I=u)=\frac1{L_j}
+      \left(1+\frac12\cos(2\pi u/L_j-2\pi N_j c_I)\right)
+                      \quad(0\le u<L_j).
+\end{equation}
+All digits remain independent. For real $\lambda,\eta$ write
+$$
+       J(\lambda,\eta)=\int_E e^{i\lambda\phi(y)+i\eta y}\,dy .
+$$
+For $k=\lfloor2j/3\rfloor$ let $\mathcal F_k$ be the information up to
+level $k$. Almost surely,
+\begin{equation}\label{concentration}
+ J(\lambda,\eta)=
+ \int_E e^{i\lambda\phi_k(y)+i\eta y}
+             \prod_{l>k}\av e^{i\lambda d_{I_l(y)}}\,dy+o(1)
+\end{equation}
+uniformly for $0\le\lambda\le\pi/a_{j+1}$ and $|\eta|\le2\pi 2^j$.
+The integral on the right is the conditional expectation given
+$\mathcal F_k$, by independence and bounded convergence. Conditional on
+$\mathcal F_k$ the descendant families of the $2^k$ intervals are
+independent. Changing one family costs at most $2^{1-k}$. Applying the
+bounded differences estimate in Lemma~\ref{cube} to the real and imaginary
+parts gives a tail bound $4\exp(-c2^{k/2})$ for error $2^{-k/4}$.
+Both functions of $(\lambda,\eta)$ are uniformly Lipschitz since $\phi,y$
+are uniformly bounded. A mesh of step $2^{-k}$ has $\exp(O(j^2))$
+points, proving \eqref{concentration} by Borel--Cantelli.
+
+Write $t_l=\lambda a_l$, $b_l=b_{I_l(y)}$. The $l$th expectation is
+$e^{3it_l b_l}D_l(t_l)$ at ordinary levels. At a biased level it is
+$e^{3it_l b_l}$ times
+\begin{equation}\label{shifts}
+ D_l(t_l)+\tfrac14 e^{-2\pi iN_l c_{I_l(y)}}D_l(t_l+2\pi)
+          +\tfrac14 e^{2\pi iN_l c_{I_l(y)}}D_l(t_l-2\pi).
+\end{equation}
+
+\subsection{Fourier decay for fixed slopes}
+We show $J(\lambda,0)\to0$. By conjugation take $\lambda>0$ and choose
+$j$ by \eqref{level}, now allowing all real frequencies. Put $t=t_j$.
+The contribution of the unshifted term $D_j(t)$ tends to zero uniformly.
+If $|\sin(t/2)|\le2^{-j}$ use $|D_j(t)|\le\pi|\sin(t/2)|/t$.
+Otherwise all the geometric sums at level $j-1$, including possible
+shifts, are $O(2^{-j})$. Indeed the sines in their denominators are
+$|\sin(t/2+\theta)|$ with $\theta=0$ or $\pm\pi/L_{j-1}$, which are
+at least $2^{-j-1}$ for large $j$.
+
+Suppose $j$ is a biased level. We must estimate the two shifted terms in
+\eqref{shifts}. On $\pi\le t<\pi L_j$ we have
+$|D_j(t\pm2\pi)|\le C/(1+t)$, by the trivial bound for bounded $t$ and
+the geometric sum otherwise. The product after level $j$ differs from
+one by $O(\lambda a_{j+1})=O(t/L_j)$, so deleting it in these terms
+costs $O(1/L_j)$. Replacing $c_{I_j(y)}$ by $y$ costs $O(N_j2^{-j})$.
+
+There are no biased levels between $k$ and $j$ for large biased $j$.
+To handle the spatial dependence of the left and right labels, put
+$P=\prod_{l=k+1}^{j-1}D_l(t_l)$. Since $t_{l+1}=t_l/L_l$,
+$$
+  |D_l(t_l)|\,|e^{it_{l+1}}-1|\le2/L_l .
+$$
+Consequently
+$$
+ |P|\left|\prod_{l=k+2}^{j}e^{3it_l b_l}-1\right|
+              \le6\sum_{l=k+1}^{j-1}L_l^{-1}=O(4^{-k}).
+$$
+The remaining spatial integrals are scalar multiples, with bounded
+coefficients, of
+$$
+     \int_E e^{i\lambda\phi_k(y)+3it_{k+1} b_{k+1}}
+                          e^{\pm 2\pi iN_j y}\,dy .
+$$
+Replace $E$ by $E_{k+1}$, extending the first two phases by constancy
+on each interval. Integration on the intervals gives the bound
+$O(2^{-k}+2^k/N_j)=o(1)$ including the replacement error.
+This proves the desired decay.
+
+Thus the image of $\ind_E\,dy$ under $\phi$ is Rajchman in the negative
+example. For the positive example the same conclusion follows by testing
+$(\DD_1)$ for the weight $\ind_E$ on the line with cutoff modulations
+of real frequencies $\lambda,-2\lambda$ in the convention $e^{i\lambda x}$.
+For either example the map $\alpha(y)-by$ has nonzero derivative on $E$
+if $b\ne2$. In the gaps its derivative is nonzero almost everywhere
+for every fixed $b$, by analyticity and nonlinearity. The corresponding
+pieces have absolutely continuous image measures by local change of
+variables. This proves part (ii) of Theorem~\ref{examples}.
+
+\subsection{A moving pair of frequencies}
+For biased levels $j$ take
+$$
+                \lambda_j=2\pi/a_j,\quad \eta_j=-2\pi N_j.
+$$
+All earlier digits contribute integer turns. The later phases sum to
+$O(1/L_j)$. At level $j$, $D_j(2\pi)=D_j(4\pi)=0$ and $D_j(0)=1$,
+so the only surviving term in \eqref{shifts} is the one with coefficient
+$\tfrac14 e^{2\pi i N_j c_{I_j(y)}}$. It cancels $e^{i\eta_j y}$ up to
+$o(1)$. We therefore have, almost surely,
+\begin{equation}\label{moving}
+       \int_E w(y)e^{i\lambda_j\phi(y)+i\eta_j y}\,dy
+                       \longrightarrow \tfrac14\int_E w(y)\,dy
+                    \quad\text{for every }w\in L^1(E).
+\end{equation}
+Indeed \eqref{concentration} at these frequency pairs holds also for
+each bounded fixed weight, with constants depending on the weight.
+Intersect the probability-one events for a countable dense family of
+bounded functions in $L^1(E)$ and use the bound of one on the unweighted
+integrands.
+
+Use the two input frequencies $\lambda_j,-2\lambda_j+\eta_j$ on the line,
+with cutoffs equal to one on the intervals needed for $x\in[0,1]$.
+For the restricted weight $\tau\ind_E$ the output on this interval is
+$e^{i(-\lambda_j+\eta_j)x}$ times the left side of \eqref{moving} with
+$w=\tau$. Its modulus tends to a positive number and its frequency
+escapes to infinity. The outputs are weakly null and fail to converge
+in norm, contradicting $(\KK)$ for the restricted weight. By localization
+this precludes $(\KK)$ for $\tau$, and Proposition~\ref{weak} excludes
+both decay properties. The construction proves Theorem~\ref{examples}.
+
+\subsection{No power gain in the compact example}
+For the positive example and a weight as in Theorem~\ref{examples}, take
+$y_0\in E$ with $\tau(y_0)>0$. At frequency $\lambda=2^m$ choose
+$j=\lceil2\sqrt m\rceil$. The interval $I_j(y_0)$ has midpoint $c$
+and length $d$ comparable to $2^{-j}$. The oscillation of $\phi$ on
+the whole interval, including its gaps, is $O(a_{j+1})$ by monotonicity.
+Use $f(u)=e^{i\lambda u}$ times a fixed smooth compact cutoff equal to
+one on the relevant input interval. Set
+$$
+ g(z)=e^{-2i\lambda z}d^{-1/2}
+                \psi((z-1/2-c)/d)
+$$
+for a nonzero nonnegative smooth $\psi$ supported in $(-1/8,1/8)$.
+The input norms are bounded independently of $m$.
+For $|x-1/2|\le d/8$ all contributing $y$ lie in $I_j(y_0)$ and the
+remaining phase in $y$ varies by $O(\lambda a_{j+1})=o(1)$.
+For large $j$, continuity gives $\tau\ge\tau(y_0)/2$ throughout the interval.
+Hence $|T(f,g)(x)|\gtrsim d^{1/2}$. Cutting the first input to
+$|\xi|\ge\lambda/(4\pi)$ costs $O_A(\lambda^{-A})$ in $L^2$ for each
+$A>0$ by smoothness of the cutoff. By \eqref{weight} the lower bounds
+of order $d^{3/2}$ in $L^1[0,1]$ and $d$ in $L^2[0,1]$ persist.
+Since $\lambda^\sigma d^{3/2}\to\infty$ for every $\sigma>0$,
+neither decay property admits a positive power rate in this example.
+
+In fact no choice of finite dimensional output spaces gives a power rate.
+Let $\mathcal B$ be the image of the input unit balls in $L^2[0,1]$.
+For the same compact example there are constants $c_0,C_0>0$ such that
+\begin{equation}\label{widthbound}
+ \inf_{\dim V\le r}\ \sup_{u\in\mathcal B}\operatorname{dist}(u,V)
+             \ge c_0\exp(-C_0\sqrt{\log(r+2)}).
+\end{equation}
+Indeed keep $j,d$ fixed and repeat the preceding test without the
+frequency cutoff for all $\lambda\in[2^m,2^{m+1}]$. Normalize the inputs.
+Write $I=[1/2-d/8,1/2+d/8]$, $\ell=|I|$. Among these frequencies take
+the multiples of $2\pi/\ell$, numbering at least $c_1 2^m d$ for large $m$.
+The functions $h_\lambda=\ell^{-1/2}\ind_I e^{-i\lambda x}$ are orthonormal.
+For the corresponding outputs $u_\lambda$ we have
+$
+ \left|\int_0^1 u_\lambda\overline{h_\lambda}\,dx\right|\ge c_2d,\quad
+ \nn{u_\lambda}_2\le C_2 .
+$
+For the lower bound, cancel the common carrier and rotate by the
+constant phase at $y_0$. The remaining phase is uniformly $o(1)$ on
+the contributing region for this entire frequency interval. The upper
+bound follows from \eqref{weight}.
+If all outputs were within $c_2d/2$ of an $r$-dimensional space with
+orthogonal projection $P$, then $\nn{P h_\lambda}_2\ge c_2d/(2C_2)$.
+Bessel's inequality would imply
+$r\ge\sum_\lambda\nn{P h_\lambda}_2^2\gtrsim 2^m d^3$.
+Taking $m=\lceil2\log_2(r+2)\rceil$ contradicts this for large $r$ since
+$d=2^{-j-1}(1+2^{-j})$. This proves \eqref{widthbound}, with the
+remaining finitely many ranks covered by monotonicity.
+
+\medskip
+\noindent\textbf{AI disclosure.} Codex assisted in developing, checking and writing
+the arguments in this research draft. The author takes full responsibility for its contents.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{B} J. Bourgain,
+A nonlinear version of Roth's theorem for sets of positive density in the real line,
+J. Anal. Math. \textbf{50} (1988), 169--181.
+
+\vspace{-0.3cm}
+
+\bibitem{CZ} M. Christ and Z. Zhou,
+A class of singular bilinear maximal functions,
+J. Funct. Anal. \textbf{287} (2024), no. 8, Paper No. 110572.
+
+\vspace{-0.3cm}
+
+\bibitem{DR} P. Durcik and J. Roos,
+A new proof of an inequality of Bourgain,
+Math. Res. Lett. \textbf{31} (2024), no. 4, 1047--1060.
+
+\vspace{-0.3cm}
+
+\bibitem{HL} M. Hsu and F.~Y.-H. Lin,
+Smoothing inequalities for corner-type bilinear averages: geometric characterization and applications,
+\href{https://arxiv.org/abs/2410.15791v2}{arXiv:~2410.15791v2} (2026).
+
+\vspace{-0.3cm}
+
+\bibitem{Bank} P. Ivanisvili (curator),
+\href{https://github.com/paatai/bourgain-problems/blob/8769f2da105912f082b8c2f320897a86ef81c0b0/problems/p063-nonlinear-roth-real-line-which-maps/problem.pdf}{Nonlinear Roth on the real line: which maps $\alpha$?},
+problem P063, Open problems from Jean Bourgain's papers, GitHub snapshot 8769f2d (2026).
+
+\vspace{-0.3cm}
+
+\bibitem{JMR} J.-L. Joly, G. M\'etivier and J. Rauch,
+Trilinear compensated compactness and nonlinear geometric optics,
+Ann. of Math. (2) \textbf{142} (1995), no. 1, 121--169.
+\end{thebibliography}
+\end{document}

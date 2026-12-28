@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below."
+title: "Compactness of bilinear averages along smooth curves"
+authors:
+  - given-names: "Ziming"
+    family-names: "Wang"
+    affiliation: "Beijing University of Posts and Telecommunications"
+    orcid: "https://orcid.org/0009-0006-0071-3395"
+url: "https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/"
+date-released: 2026-12-27
+preferred-citation:
+  type: unpublished
+  title: "Compactness of bilinear averages along smooth curves"
+  authors:
+    - given-names: "Ziming"
+      family-names: "Wang"
+      affiliation: "Beijing University of Posts and Telecommunications"
+      orcid: "https://orcid.org/0009-0006-0071-3395"
+  year: 2026
+  doi: "10.5281/zenodo.25712333"
+  url: "https://wzm924.github.io/compactness-bilinear-averages-smooth-curves/"
+  notes: "Preprint. Hexagon Math 2612.09441v1."
